@@ -358,7 +358,7 @@ Set camera exposure (error):
 |`get_calibrated`|none      |boolean: true if calibrated|               |
 |`get_calibration_data`|string: which ("AO" or "Mount") optional, default = "Mount"| example output: `  {"calibrated":true,"xAngle":-167.1,"xRate":39.124,"xParity":"-","yAngle":106.1,"yRate":39.330,"yParity":"+"} ` |
 |`get_connected`|none      |boolean: true if all equipment is connected |               |
-|`get_cooler_status`|none      |"temperature": sensor temperature in degrees C (number), "coolerOn": boolean, "setpoint": cooler set-point temperature (number, degrees C), "power": cooler power (number, percent)  | returns a JSONRPC error if the camera does not have a cooler |
+|`get_cooler_status`|none      |"temperature": sensor temperature in degrees C (number), "coolerOn": boolean. When "coolerOn" is true, the response will also contain these properties: "setpoint": cooler set-point temperature (number, degrees C), "power": cooler power (number, percent)  | returns a JSONRPC error if the camera does not have a cooler |
 |`get_current_equipment`|none      |example: ` {"camera":{"name":"Simulator","connected":true},"mount":{"name":"On Camera","connected":true},"aux_mount":{"name":"Simulator","connected":true},"AO":{"name":"AO-Simulator","connected":false},"rotator":{"name":"Rotator Simulator .NET (ASCOM)","connected":false}} `|get the devices selected in the current equipment profile|
 |`get_dec_guide_mode`|none      |string: "Off"/"Auto"/"North"/"South"|               |
 |`get_exposure`|none      |integer: exposure time in milliseconds|               |
