@@ -47,12 +47,14 @@ Set a WXWIN environment variable to point to &lt;wx install path&gt;. For exampl
 
 > WXWIN = C:\wxWidgets-3.0.5
 
-Open a Visual Studio command prompt from within VS 2022 (menu Tools => Command Line => Developer Command Prompt) and run two command line builds, one for release, one for debug:
+Open a Visual Studio command prompt from within VS 2022 (menu Tools => Command Line => Developer Command Prompt) and run the following command line builds to build 32-bit and 64-bit release and debug versions of wxWidgets:
 
 ```
 cd %WXWIN%\build\msw
-msbuild wx_vc12.sln /p:configuration=Debug /p:platform=win32 /m:8
-msbuild wx_vc12.sln /p:configuration=Release /p:platform=win32 /m:8
+msbuild wx_vc12.sln /p:configuration=Debug /p:platform=win32 /m
+msbuild wx_vc12.sln /p:configuration=Release /p:platform=win32 /m
+msbuild wx_vc12.sln /p:configuration=Debug /p:platform=x64 /m
+msbuild wx_vc12.sln /p:configuration=Release /p:platform=x64 /m
 ```
 
 > _Extra Info_ wxWidgets sources are downloaded as a zip file. You should stick with the 3.0.5 release used in the current PHD2 build. On the wxWidgets site, go to the downloads page and find the correct release.  If you don't see it there, go to the home page for wxWidgets and look in the 'News' paragraphs.  Once it’s downloaded, extract into a location you want.
@@ -81,6 +83,14 @@ For convenience, there is a batch file containing those commands in the top-leve
 
 ```
   run_cmake.bat
+```
+
+For a 64-bit version of PHD2 with camera support limited to cameras whose vendors supply a 64-bit SDK, use
+
+```
+  mkdir tmp64
+  cd tmp64
+  cmake -A x64 ..
 ```
 
 8. Build and run PHD2.
